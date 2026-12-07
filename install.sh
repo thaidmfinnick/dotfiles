@@ -7,7 +7,7 @@ DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DOTFILES"
 
 # Top-level directories that are not stow packages
-NOT_PACKAGES=(bin macos script lib)
+NOT_PACKAGES=(bin macos script lib raycast)
 # Packages that only make sense on macOS (skipped on Linux / WSL / Windows)
 MACOS_ONLY=(karabiner hammerspoon kitty)
 # Packages linked on Windows (Git Bash): the rest assume zsh or macOS apps

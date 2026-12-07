@@ -36,6 +36,7 @@ dot add jq   # install a package and record it in Brewfile (macOS) / Aptfile (Li
 dot add --cask raycast   # macOS app
 dot list     # packages tracked for this OS
 dot macos    # re-apply macOS defaults
+dot raycast  # build raycast/extensions/* and import them into Raycast
 dot edit     # open this repo in $EDITOR
 ```
 
@@ -54,6 +55,7 @@ kitty/.config/kitty/kitty.conf -> ~/.config/kitty/kitty.conf
 |------------|--------------------------------------------------|
 | `bin/`     | Personal scripts, added to `$PATH` (not stowed)  |
 | `macos/`   | `defaults write` system settings (not stowed)    |
+| `raycast/` | Raycast extensions, imported with `dot raycast` (not stowed) |
 | `Brewfile` | Homebrew packages, casks and fonts (macOS)       |
 | `Aptfile`  | apt packages (Linux / WSL2)                      |
 | `*/`       | Any other directory is a stow package            |

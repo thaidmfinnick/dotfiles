@@ -16,6 +16,7 @@ Usage: dot [command]
               dot add --cask raycast     (macOS apps)
   list      show the packages tracked for this OS
   dump      show installed packages missing from the Brewfile / Aptfile
+  raycast   build the extensions in raycast/extensions and import them into Raycast (macOS)
 EOF
 }
 
@@ -71,6 +72,26 @@ case "${1:-}" in
         <(grep -vE '^\s*(#|$)' "$LISTFILE" | sed 's/#.*//; s/ //g' | sort) \
         <(apt-mark showmanual | sort)
     fi
+    ;;
+  raycast)
+    [[ "$(uname -s)" == Darwin ]] || { echo "dot: raycast is macOS only" >&2; exit 1; }
+    pgrep -xq Raycast || { echo "dot: open Raycast first" >&2; exit 1; }
+    for ext in "$DOTFILES"/raycast/extensions/*/; do
+      ext="${ext%/}"; name="$(basename "$ext")"
+      echo "dot: importing Raycast extension $name"
+      (cd "$ext" && npm ci --silent)
+      # ray develop imports the extension, then keeps watching: stop it once the bundle is written
+      out="$HOME/.config/raycast/extensions/$name/$name.js"
+      marker="$(mktemp)"
+      sleep 1   # mtime has 1s resolution on some filesystems
+      (cd "$ext" && exec ./node_modules/.bin/ray develop >/dev/null 2>&1) &
+      pid=$!
+      for _ in $(seq 120); do [[ "$out" -nt "$marker" ]] && break; sleep 1; done
+      sleep 1
+      kill "$pid" 2>/dev/null || true
+      rm -f "$marker"
+      [[ -f "$out" ]] && echo "dot: $name imported" || echo "dot: $name was not imported (run 'npm run dev' in $ext)" >&2
+    done
     ;;
   -h|--help) usage ;;
   *) usage; exit 1 ;;
