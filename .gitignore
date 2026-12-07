@@ -44,8 +44,3 @@ pi/.pi/agent/extensions/*/node_modules/**
 # Belt-and-braces: never commit these from anywhere in the repo
 auth.json
 claude-account-source.txt
-
-# Raycast extensions: build output and generated types
-node_modules/
-raycast/extensions/*/dist/
-raycast/extensions/*/raycast-env.d.ts
