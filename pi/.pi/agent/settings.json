@@ -1,18 +1,20 @@
 {
   "model": "anthropic/claude-opus-5-5",
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.10.0",
   "packages": [
     "npm:pi-subagents",
     "npm:@narumitw/pi-usage",
     "npm:pi-simplify",
-    {
-      "source": "npm:pi-footer",
-      "extensions": []
-    },
     "npm:pi-powerline-footer",
     "npm:pi-worktree",
     "npm:pi-vim",
-    "npm:@gotgenes/pi-anthropic-auth"
+    "npm:@gotgenes/pi-anthropic-auth",
+    "npm:pi-lens",
+    "npm:pi-permission-system",
+    "npm:pi-goal",
+    "npm:@juicesharp/rpiv-todo",
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "../../Data/projects/pancake-work/pancake-work-claude-plugins/pi"
   ],
   "showLastPrompt": true,
   "powerline": {
@@ -29,5 +31,21 @@
       }
     ]
   },
-  "extensions": []
+  "extensions": [],
+  "defaultProvider": "anthropic",
+  "defaultModel": "claude-opus-5-5",
+  "fullscreenScrollbar": "always",
+  "subagents": {
+    "defaultModel": "anthropic/claude-opus-5-5"
+  },
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.1",
+    "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
+    "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "3.9.0",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.0",
+    "{\"source\":\"npm:pi-permission-system\",\"scope\":\"user\"}": "0.8.0"
+  },
+  "radiusIntroShown": true,
+  "theme": "catppuccin-mocha"
 }
