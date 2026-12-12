@@ -17,7 +17,7 @@ machine's files matched what is committed here.
 | Path | Contents |
 | --- | --- |
 | `.pi/agent/settings.json` | Installed packages, powerline layout, extension toggles |
-| `.pi/agent/extensions/*.ts` | Personal single-file extensions (e.g. `context-bar.ts`) |
+| `.pi/agent/extensions/*.ts` | Personal single-file extensions (e.g. `context-bar.ts`, `claude-keychain-token.ts`) |
 
 Nothing else. Extensions installed with `pi install npm:<pkg>` are recorded in
 `settings.json` and restored by rerunning that command, so `npm/node_modules/`
@@ -49,8 +49,26 @@ Everything under `pi/.pi/` is ignored by default and only the two entries above
 are re-admitted. A denylist would silently leak any new secret file a future pi
 version starts writing; the allowlist fails closed instead.
 
-On a new machine, authenticate with `pi` directly — `/login anthropic`. Do not
-copy `auth.json` between machines.
+Do not copy `auth.json` between machines.
+
+## Anthropic auth comes from the Claude Code Keychain (macOS)
+
+`extensions/claude-keychain-token.ts` makes pi use the Claude Code OAuth token
+stored in the macOS Keychain entry `Claude Code-credentials`, so pi and Claude
+Code share one refresh chain instead of rotating each other's tokens out.
+
+- Pi checks `expires` of the `anthropic` credential before every request and
+  calls the extension's `refreshToken` when less than 5 minutes remain.
+- The extension returns the Keychain token if Claude Code already refreshed it;
+  otherwise it refreshes with Anthropic and writes the new tokens back to the
+  Keychain.
+- It only registers `oauth`. Request shaping (billing header, user-agent,
+  Claude Code version floor) stays with `@gotgenes/pi-anthropic-auth`.
+- Log (no secrets): `~/.pi/agent/claude-keychain-token.log`.
+
+On a new Mac: run `claude` once to sign in, then `pi` → `/login` → Anthropic,
+which seeds `auth.json` from the Keychain without opening a browser. On
+Linux/Windows the extension is a no-op; use `/login anthropic` there.
 
 Verify before committing:
 
