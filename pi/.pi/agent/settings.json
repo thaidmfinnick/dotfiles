@@ -14,7 +14,8 @@
     "npm:pi-goal",
     "npm:@juicesharp/rpiv-todo",
     "npm:@juicesharp/rpiv-ask-user-question",
-    "../../Data/projects/pancake-work/pancake-work-claude-plugins/pi"
+    "../../Data/projects/pancake-work/pancake-work-claude-plugins/pi",
+    "npm:@estebanforge/pi-antigravity-bridge"
   ],
   "showLastPrompt": true,
   "powerline": {
@@ -36,15 +37,74 @@
   "defaultModel": "claude-opus-5-5",
   "fullscreenScrollbar": "always",
   "subagents": {
-    "defaultModel": "anthropic/claude-opus-5-5"
+    "defaultModel": "anthropic/claude-opus-5-5",
+    "agentOverridesByProvider": {
+      "antigravity": {
+        "pw.architect": {
+          "model": "antigravity/gemini-4-carbon",
+          "thinking": "high"
+        },
+        "pw.deep-dive": {
+          "model": "antigravity/gemini-4-carbon",
+          "thinking": "high"
+        },
+        "pw.planner": {
+          "model": "antigravity/gemini-4-carbon",
+          "thinking": "high"
+        },
+        "pw.reviewer": {
+          "model": "antigravity/gemini-4-carbon",
+          "thinking": "high"
+        },
+        "pw.improver": {
+          "model": "antigravity/gemini-4-carbon",
+          "thinking": "high"
+        },
+        "pw.designer": {
+          "model": "antigravity/gemini-4-carbon",
+          "thinking": "high"
+        },
+        "pw.elixir-dev": {
+          "model": "antigravity/gemini-4-neon",
+          "thinking": "medium"
+        },
+        "pw.flutter-dev": {
+          "model": "antigravity/gemini-4-neon",
+          "thinking": "medium"
+        },
+        "pw.reproducer": {
+          "model": "antigravity/gemini-4-neon",
+          "thinking": "medium"
+        },
+        "pw.verifier": {
+          "model": "antigravity/gemini-4-hydrogen",
+          "thinking": "low"
+        }
+      }
+    },
+    "agentOverrides": {
+      "pw.elixir-dev": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "medium"
+      },
+      "pw.flutter-dev": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "medium"
+      },
+      "pw.reproducer": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "medium"
+      }
+    }
   },
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
-    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.1",
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.2",
     "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
     "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "3.9.0",
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.0",
-    "{\"source\":\"npm:pi-permission-system\",\"scope\":\"user\"}": "0.8.0"
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.1",
+    "{\"source\":\"npm:pi-permission-system\",\"scope\":\"user\"}": "0.8.0",
+    "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.23.2"
   },
   "radiusIntroShown": true,
   "theme": "catppuccin-mocha"
