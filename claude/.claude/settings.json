@@ -22,14 +22,16 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "~/.claude/scripts/context-bar.sh"
+    "command": "sh ~/.claude/scripts/usage-statusline.sh"
   },
   "enabledPlugins": {
     "figma@claude-plugins-official": true,
     "mattpocock-skills@claude-plugins-official": true,
     "ui-ux-pro-max@ui-ux-pro-max-skill": true,
     "pw@pancake-work": true,
-    "tn@talent-netzwerk-kit": true
+    "tn@talent-netzwerk-kit": true,
+    "pstack@cursor-plugins": true,
+    "humanizer@humanizer": true
   },
   "extraKnownMarketplaces": {
     "humanizer": {
@@ -55,6 +57,12 @@
         "source": "directory",
         "path": "/Users/admin/Data/projects/talent/talent-netzwerk-kit"
       }
+    },
+    "cursor-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "cursor/plugins"
+      }
     }
   },
   "language": "Vietnamese",
@@ -76,6 +84,7 @@
     },
     "tn@talent-netzwerk-kit": {
       "options": {
+        "mvp_path": "/Users/admin/Data/projects/talent/talent-netzwerk-crm",
         "gmail_address": "info@talent-netzwerk.org",
         "email_daily_limit": 50,
         "email_seed_inboxes": "thai.dm279@gmail.com"
