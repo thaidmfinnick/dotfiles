@@ -8,6 +8,7 @@ Everything I use that is **not** installed with Homebrew (Homebrew packages are 
 | App | Purpose | Get it |
 |---|---|---|
 | kitty | Terminal (config: `kitty/`) | https://sw.kovidgoyal.net/kitty/ |
+| Rex | Terminal / multiplexer (config: `rex/`) | https://superlogical.com |
 | Karabiner-Elements | Key remapping (config: `karabiner/`) | https://karabiner-elements.pqrs.org |
 | Hammerspoon | Automation (config: `hammerspoon/`) | https://www.hammerspoon.org |
 | Raycast | Launcher | https://www.raycast.com |

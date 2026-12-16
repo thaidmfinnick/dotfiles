@@ -9,7 +9,7 @@ cd "$DOTFILES"
 # Top-level directories that are not stow packages
 NOT_PACKAGES=(bin macos script lib)
 # Packages that only make sense on macOS (skipped on Linux / WSL / Windows)
-MACOS_ONLY=(karabiner hammerspoon kitty)
+MACOS_ONLY=(karabiner hammerspoon kitty rex)
 # Packages linked on Windows (Git Bash): the rest assume zsh or macOS apps
 WINDOWS_PACKAGES=(git claude lazygit mise)
 # Linked as a whole directory: Karabiner replaces karabiner.json instead of editing it
