@@ -44,8 +44,8 @@ return function(PREFIX)
   rex.bind(prefix("shift+p"), "pane.rename")
   rex.bind(prefix("["), "pane.copy_mode.enter")
 
-  -- nvim beside the pane (modules/nvim.lua)
-  rex.bind(prefix("e"), "nvim_here")
+  -- nvim beside the pane (modules/nvim.lua): ctrl+q, no prefix
+  rex.bind("ctrl+q", "nvim_here")
 
   -- Tabs: new (c), close (shift+x), rename (shift+t), move (shift+h / l), jump 1..9
   rex.bind(prefix("c"), "client.tab.new")
@@ -87,6 +87,9 @@ return function(PREFIX)
   -- Runners (modules/runners.lua), VS Code style
   rex.bind("cmd+j", "runners_toggle")
   rex.bind("cmd+shift+j", "runners_focus_next")
+  rex.bind("ctrl+alt+1", "runners_solo_desktop")         -- only this runner; again to hide
+  rex.bind("ctrl+alt+2", "runners_solo_mobile")
+  rex.bind("ctrl+alt+3", "runners_solo_server")
 
   -- Misc
   rex.bind("cmd+n", "client.window.new")

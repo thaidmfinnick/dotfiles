@@ -171,6 +171,50 @@ rex.action{
   end,
 }
 
+-- Solo one runner: show and focus it, hide the others. Pressing it again while it is
+-- the focused runner hides it and returns to the main pane.
+for kind, spec in pairs(RUNNERS) do
+  rex.action{
+    name  = "runners_solo_" .. kind,
+    title = "Runners: Solo " .. spec.title,
+    run   = function()
+      local runners, view, active = require_runners()
+      local target
+      for _, r in ipairs(runners) do
+        if r.kind == kind then target = r end
+      end
+      if not target then
+        error("no " .. kind .. " runner; start one with Run: " .. spec.title .. " in the command palette", 0)
+      end
+      local focused = active and active.focused_block_id
+      local focused_is_runner = false
+      for _, r in ipairs(runners) do
+        if r.block_id == focused then focused_is_runner = true end
+      end
+
+      -- Already soloed and focused: hide it and go back.
+      if focused == target.block_id and not target.minimized
+          and target.window_id == view.active_window_id then
+        rex.session.set_layer_state{ layer_id = target.layer_id, state = "minimized" }
+        local back = last_tiled_block
+        if not back and active then back = tree.first_block(active.layers[1].layout) end
+        if back then rex.session.focus_block{ block_id = back } end
+        return
+      end
+
+      if focused and not focused_is_runner then last_tiled_block = focused end
+      for _, r in ipairs(runners) do
+        if r ~= target and not r.minimized then
+          rex.session.set_layer_state{ layer_id = r.layer_id, state = "minimized" }
+        end
+      end
+      local layer = bring_here(target, view)
+      rex.session.set_layer_state{ layer_id = layer, state = "normal", focus = true }
+      rex.session.focus_block{ block_id = target.block_id }
+    end,
+  }
+end
+
 -- Cycle focus among runners only: desktop -> mobile -> server -> desktop.
 -- Hidden runners are shown first.
 rex.action{
