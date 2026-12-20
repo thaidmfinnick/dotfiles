@@ -14,7 +14,7 @@
     "npm:pi-goal",
     "npm:@juicesharp/rpiv-todo",
     "npm:@juicesharp/rpiv-ask-user-question",
-    "../../Data/projects/pancake-work/pancake-work-claude-plugins/pi",
+    "../../Data/projects/personal/fin-plugins/pi",
     "npm:@estebanforge/pi-antigravity-bridge"
   ],
   "showLastPrompt": true,
@@ -40,58 +40,66 @@
     "defaultModel": "anthropic/claude-opus-5-5",
     "agentOverridesByProvider": {
       "antigravity": {
-        "pw.architect": {
+        "fin.architect": {
           "model": "antigravity/gemini-4-carbon",
           "thinking": "high"
         },
-        "pw.deep-dive": {
+        "fin.deep-dive": {
           "model": "antigravity/gemini-4-carbon",
           "thinking": "high"
         },
-        "pw.planner": {
+        "fin.planner": {
           "model": "antigravity/gemini-4-carbon",
           "thinking": "high"
         },
-        "pw.reviewer": {
+        "fin.reviewer": {
           "model": "antigravity/gemini-4-carbon",
           "thinking": "high"
         },
-        "pw.improver": {
+        "fin.improver": {
           "model": "antigravity/gemini-4-carbon",
           "thinking": "high"
         },
-        "pw.designer": {
+        "fin.designer": {
           "model": "antigravity/gemini-4-carbon",
           "thinking": "high"
         },
-        "pw.elixir-dev": {
+        "fin-elixir.dev": {
           "model": "antigravity/gemini-4-neon",
           "thinking": "medium"
         },
-        "pw.flutter-dev": {
+        "fin.dev": {
           "model": "antigravity/gemini-4-neon",
           "thinking": "medium"
         },
-        "pw.reproducer": {
+        "fin-flutter.dev": {
           "model": "antigravity/gemini-4-neon",
           "thinking": "medium"
         },
-        "pw.verifier": {
+        "fin.reproducer": {
+          "model": "antigravity/gemini-4-neon",
+          "thinking": "medium"
+        },
+        "fin.verifier": {
           "model": "antigravity/gemini-4-hydrogen",
           "thinking": "low"
         }
       }
     },
     "agentOverrides": {
-      "pw.elixir-dev": {
+      "fin-elixir.dev": {
         "model": "anthropic/claude-opus-5-5",
         "thinking": "medium"
       },
-      "pw.flutter-dev": {
+      "fin.dev": {
         "model": "anthropic/claude-opus-5-5",
         "thinking": "medium"
       },
-      "pw.reproducer": {
+      "fin-flutter.dev": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "medium"
+      },
+      "fin.reproducer": {
         "model": "anthropic/claude-opus-5-5",
         "thinking": "medium"
       }
@@ -99,12 +107,12 @@
   },
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
-    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.3",
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.4",
     "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
     "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "3.9.0",
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.2",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.7.0",
     "{\"source\":\"npm:pi-permission-system\",\"scope\":\"user\"}": "0.8.0",
-    "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.23.4"
+    "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.23.9"
   },
   "radiusIntroShown": true,
   "theme": "catppuccin-mocha"

@@ -28,10 +28,13 @@
     "figma@claude-plugins-official": true,
     "mattpocock-skills@claude-plugins-official": true,
     "ui-ux-pro-max@ui-ux-pro-max-skill": true,
-    "pw@pancake-work": true,
+    "pw@pancake-work": false,
     "tn@talent-netzwerk-kit": true,
     "pstack@cursor-plugins": true,
-    "humanizer@humanizer": true
+    "humanizer@humanizer": true,
+    "fin@fin": true,
+    "fin-elixir@fin": true,
+    "fin-flutter@fin": true
   },
   "extraKnownMarketplaces": {
     "humanizer": {
@@ -63,6 +66,12 @@
         "source": "github",
         "repo": "cursor/plugins"
       }
+    },
+    "fin": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/admin/Data/projects/personal/fin-plugins"
+      }
     }
   },
   "language": "Vietnamese",
@@ -88,6 +97,11 @@
         "gmail_address": "info@talent-netzwerk.org",
         "email_daily_limit": 50,
         "email_seed_inboxes": "thai.dm279@gmail.com"
+      }
+    },
+    "fin@fin": {
+      "options": {
+        "autonomy": "checkpoints"
       }
     }
   },
