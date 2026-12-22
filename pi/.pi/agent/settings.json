@@ -1,5 +1,5 @@
 {
-  "model": "anthropic/claude-opus-5-5",
+  "model": "anthropic/claude-opus-5-6",
   "lastChangelogVersion": "1.10.0",
   "packages": [
     "npm:pi-subagents",
@@ -34,10 +34,10 @@
   },
   "extensions": [],
   "defaultProvider": "anthropic",
-  "defaultModel": "claude-opus-5-5",
+  "defaultModel": "claude-opus-5-6",
   "fullscreenScrollbar": "always",
   "subagents": {
-    "defaultModel": "anthropic/claude-opus-5-5",
+    "defaultModel": "anthropic/claude-opus-5-6",
     "agentOverridesByProvider": {
       "antigravity": {
         "fin.architect": {
@@ -87,20 +87,24 @@
       }
     },
     "agentOverrides": {
+      "fin.gem-writer": {
+        "model": "antigravity/gemini-4-neon",
+        "thinking": "low"
+      },
       "fin-elixir.dev": {
-        "model": "anthropic/claude-opus-5-5",
+        "model": "anthropic/claude-opus-5-6",
         "thinking": "medium"
       },
       "fin.dev": {
-        "model": "anthropic/claude-opus-5-5",
+        "model": "anthropic/claude-opus-5-6",
         "thinking": "medium"
       },
       "fin-flutter.dev": {
-        "model": "anthropic/claude-opus-5-5",
+        "model": "anthropic/claude-opus-5-6",
         "thinking": "medium"
       },
       "fin.reproducer": {
-        "model": "anthropic/claude-opus-5-5",
+        "model": "anthropic/claude-opus-5-6",
         "thinking": "medium"
       }
     }
