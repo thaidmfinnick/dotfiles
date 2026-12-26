@@ -1,6 +1,6 @@
 {
   "model": "anthropic/claude-opus-5-6",
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.11.0",
   "packages": [
     "npm:pi-subagents",
     "npm:@narumitw/pi-usage",
@@ -15,7 +15,8 @@
     "npm:@juicesharp/rpiv-todo",
     "npm:@juicesharp/rpiv-ask-user-question",
     "../../Data/projects/personal/fin-plugins/pi",
-    "npm:@estebanforge/pi-antigravity-bridge"
+    "npm:@estebanforge/pi-antigravity-bridge",
+    "../../Data/projects/pancake-work/pancake-work-skills"
   ],
   "showLastPrompt": true,
   "powerline": {
@@ -88,7 +89,7 @@
     },
     "agentOverrides": {
       "fin.gem-writer": {
-        "model": "antigravity/gemini-4-neon",
+        "model": "antigravity/gemini-helium",
         "thinking": "low"
       },
       "fin-elixir.dev": {
@@ -110,13 +111,13 @@
     }
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
-    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.4",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0",
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.72.0",
     "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
     "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "3.9.0",
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.7.0",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.8.0",
     "{\"source\":\"npm:pi-permission-system\",\"scope\":\"user\"}": "0.8.0",
-    "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.23.9"
+    "{\"source\":\"npm:@estebanforge/pi-antigravity-bridge\",\"scope\":\"user\"}": "1.24.1"
   },
   "radiusIntroShown": true,
   "theme": "catppuccin-mocha"
